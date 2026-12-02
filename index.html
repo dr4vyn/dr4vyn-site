@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dr4vyn — C++ Cheat Developer & Python Engineer</title>
+  <meta name="description" content="dr4vyn — C++ ile oyun hileleri geliştiren, Python ile otomasyon ve projeler üreten geliştirici. Discord: p86w | Instagram: dr4vyn_v1">
+  <meta name="theme-color" content="#05070a">
+  <meta property="og:title" content="dr4vyn — Cheat Developer & Python Engineer">
+  <meta property="og:description" content="C++ oyun hileleri ve Python projeleri. dr4vyn'in kişisel portfolyosu.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2305070a'/%3E%3Cpath d='M30 70 50 30l20 40' fill='none' stroke='%2334d399' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='60' r='5' fill='%2322d3ee'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Matrix Arka Planı -->
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-bar"></div></div>
+
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Ana navigasyon">
+      <a class="logo" href="#top" aria-label="dr4vyn, ana sayfa">dr4vyn<span aria-hidden="true">.</span></a>
+
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Menüyü aç">
+        <span></span><span></span>
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">Hakkımda</a></li>
+          <li><a class="nav__link" href="#skills">Yetenekler</a></li>
+          <li><a class="nav__link" href="#contact">İletişim</a></li>
+        </ul>
+        <a class="btn btn--ghost btn--sm nav__cta" href="#contact" data-text="İletişime Geç">
+          İletişime Geç
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Sağ Alt Köşedeki Sabit Hacker Logosu -->
+    <div class="hacker-badge" aria-hidden="true">
+      <div class="radar-ring"></div>
+      <div class="radar-ring radar-ring--delay"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <circle cx="12" cy="12" r="3"></circle>
+        <line x1="12" y1="2" x2="12" y2="6"></line>
+        <line x1="12" y1="18" x2="12" y2="22"></line>
+        <line x1="2" y1="12" x2="6" y2="12"></line>
+        <line x1="18" y1="12" x2="22" y2="12"></line>
+      </svg>
+    </div>
+
+    <!-- ================= 01 — HERO / PROFİL ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__badge reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          Yeni projelere açık
+        </div>
+
+        <h1 class="hero__title reveal" id="hero-title">
+          dr4vyn<span class="hero__title-dot" aria-hidden="true">.</span>
+        </h1>
+
+        <p class="hero__roles">
+          <span class="sr-only">C++ Cheat Developer, Python Engineer</span>
+          <span class="hero__prompt" aria-hidden="true">&gt;_</span>
+          <span class="typewriter" aria-hidden="true"><span id="typewriter-text"></span><span class="caret"></span></span>
+        </p>
+
+        <p class="hero__bio reveal">
+          <strong>C++</strong> ile oyun hileleri (cheat) geliştiriyorum; bellek yönetimi, tersine mühendislik ve
+          düşük seviye programlama benim işim. <strong>Python</strong> ile otomasyon, bot ve araçlar yazıyorum.
+          Kurcalamayı, kırmayı ve yeniden inşa etmeyi severim.
+        </p>
+
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#skills" data-text="Yeteneklerimi Gör">
+            Yeteneklerimi Gör
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#contact" data-text="İletişime Geç">İletişime Geç</a>
+        </div>
+
+        <div class="hero__socials reveal">
+          <a class="icon-btn" href="https://discord.com/users/p86w" target="_blank" rel="noopener noreferrer" aria-label="Discord profilim">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9a.1.1 0 0 0-.1 0c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.5 0c-.2-.4-.4-.9-.6-1.3a.1.1 0 0 0-.1 0 19.7 19.7 0 0 0-4.9 1.5.1.1 0 0 0 0 0C.5 9 -.3 13.6.1 18a.1.1 0 0 0 0 .1 19.9 19.9 0 0 0 6 3 .1.1 0 0 0 .1 0c.5-.6.9-1.3 1.2-2a.1.1 0 0 0 0-.1 13 13 0 0 1-1.9-.9.1.1 0 0 1 0-.1l.4-.3a.1.1 0 0 1 .1 0 14.2 14.2 0 0 0 12 0 .1.1 0 0 1 .1 0l.4.3a.1.1 0 0 1 0 .1c-.6.3-1.2.6-1.9.9a.1.1 0 0 0 0 .1c.4.7.7 1.4 1.2 2a.1.1 0 0 0 .1 0 19.8 19.8 0 0 0 6-3 .1.1 0 0 0 .1-.1c.4-5.2-.9-9.7-3.7-13.6a.1.1 0 0 0 0 0ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.7 10.5 8 10.5c1.3 0 2.2 1.1 2.2 2.4S9.2 15.3 8 15.3Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4c1.3 0 2.2 1.1 2.2 2.4s-1 2.4-2.2 2.4Z"/></svg>
+          </a>
+          <a class="icon-btn" href="https://instagram.com/dr4vyn_v1" target="_blank" rel="noopener noreferrer" aria-label="Instagram profilim">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="icon-btn" href="https://github.com/dr4vyn" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#about" aria-label="Aşağı kaydır">
+        <span>kaydır</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>C++</span><span class="marquee__dot">✦</span>
+          <span>PYTHON</span><span class="marquee__dot">✦</span>
+          <span>MEMORY HACKING</span><span class="marquee__dot">✦</span>
+          <span>REVERSE ENGINEERING</span><span class="marquee__dot">✦</span>
+          <span>GAME CHEATS</span><span class="marquee__dot">✦</span>
+          <span>AUTOMATION</span><span class="marquee__dot">✦</span>
+          <span>LINUX</span><span class="marquee__dot">✦</span>
+        </div>
+        <div class="marquee__group">
+          <span>C++</span><span class="marquee__dot">✦</span>
+          <span>PYTHON</span><span class="marquee__dot">✦</span>
+          <span>MEMORY HACKING</span><span class="marquee__dot">✦</span>
+          <span>REVERSE ENGINEERING</span><span class="marquee__dot">✦</span>
+          <span>GAME CHEATS</span><span class="marquee__dot">✦</span>
+          <span>AUTOMATION</span><span class="marquee__dot">✦</span>
+          <span>LINUX</span><span class="marquee__dot">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 02 — HAKKIMDA & YETENEKLER ================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-head__eyebrow">01 — Hakkımda</p>
+            <h2 class="section-head__title" id="about-title">Kıran,<br><span class="text-gradient">inşa eden.</span></h2>
+          </div>
+          <p class="section-head__desc">
+            Sistemlerin nasıl çalıştığını anlamak için önce onları kurcalarım.
+            C++ ile düşük seviyede, Python ile hızlı ve pratik çözümler üretirim.
+          </p>
+        </div>
+
+        <div class="bento" id="skills">
+          <!-- TERMINAL GÖRÜNÜMLÜ HAKKIMDA KARTI -->
+          <article class="bento__cell bento__cell--about glass spotlight reveal">
+            <div>
+              <p class="bento__label">// terminal</p>
+              <div class="terminal-box" id="mini-terminal">
+                <p><span class="term-user">root@dr4vyn:~$</span> whoami</p>
+                <p class="term-out">&gt; dr4vyn - C++ Cheat Developer</p>
+                <p><span class="term-user">root@dr4vyn:~$</span> cat yetenekler.txt</p>
+                <p class="term-out">&gt; [*] Memory Hacking<br>&gt; [*] Reverse Engineering<br>&gt; [*] Python Automation</p>
+                <p><span class="term-user">root@dr4vyn:~$</span> status</p>
+                <p class="term-out">&gt; [<span class="term-ok">✓</span>] Aktif olarak kod yazıyor...</p>
+              </div>
+              <div class="term-actions" role="group" aria-label="Hızlı komutlar">
+                <button type="button" class="term-cmd" data-cmd="help">help</button>
+                <button type="button" class="term-cmd" data-cmd="stack">stack</button>
+                <button type="button" class="term-cmd" data-cmd="contact">contact</button>
+                <button type="button" class="term-cmd" data-cmd="reset">reset</button>
+              </div>
+            </div>
+            <ul class="mini-meta">
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                Türkiye
+              </li>
+              <li><span class="status-dot" aria-hidden="true"></span> sürekli öğreniyor</li>
+            </ul>
+          </article>
+
+          <article class="bento__cell bento__cell--code glass spotlight reveal">
+            <h3 class="sr-only">Teknoloji yığınım</h3>
+            <div class="code-window">
+              <div class="code-window__bar">
+                <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-window__file">dr4vyn.cpp</span>
+                <span class="code-window__lang">c++</span>
+              </div>
+              <pre class="code" tabindex="0" aria-label="dr4vyn'in teknoloji yığınını gösteren C++ kodu"><code><span class="tok-comment">// reverse. hook. learn. repeat.</span>
+<span class="tok-key">struct</span> <span class="tok-var">dr4vyn</span> {
+  <span class="tok-type">std::string</span> <span class="tok-prop">role</span> <span class="tok-punct">=</span> <span class="tok-str">"Cheat Developer"</span>;
+  <span class="tok-type">std::vector</span><span class="tok-punct">&lt;</span><span class="tok-type">std::string</span><span class="tok-punct">&gt;</span> <span class="tok-prop">stack</span> <span class="tok-punct">=</span> {<span class="tok-str">"C++"</span>, <span class="tok-str">"Python"</span>};
+  <span class="tok-type">std::vector</span><span class="tok-punct">&lt;</span><span class="tok-type">std::string</span><span class="tok-punct">&gt;</span> <span class="tok-prop">focus</span> <span class="tok-punct">=</span> {<span class="tok-str">"Memory"</span>, <span class="tok-str">"Hooking"</span>};
+  <span class="tok-type">std::string</span> <span class="tok-prop">motto</span> <span class="tok-punct">=</span> <span class="tok-str">"understand it, then break it."</span>;
+};</code></pre>
+            </div>
+            <div class="tags" aria-label="Kullandığım teknolojiler">
+              <span class="tag">C++</span>
+              <span class="tag">Python</span>
+              <span class="tag">Assembly</span>
+              <span class="tag">Linux</span>
+            </div>
+          </article>
+
+          <article class="bento__cell bento__cell--web glass spotlight reveal">
+            <div class="bento__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 6v5.5c0 5-3.4 8.4-8 9.7-4.6-1.3-8-4.7-8-9.7V6l8-3.2Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg>
+            </div>
+            <h3>C++ Cheat Development</h3>
+            <p>Bellek okuma/yazma, pointer zincirleri, DLL injection ve hooking. Oyun içi görselleştirme ve mantık hileleri.</p>
+            <div class="tags">
+              <span class="tag">Memory</span><span class="tag">Hooking</span><span class="tag">Injection</span>
+            </div>
+          </article>
+
+          <article class="bento__cell bento__cell--hardware glass spotlight reveal">
+            <div class="bento__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4.2" width="18.4" height="15.6" rx="3"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15h4.5"/></svg>
+            </div>
+            <h3>Python Geliştirme</h3>
+            <p>Otomasyon scriptleri, Discord botları, veri işleme araçları ve hızlı prototipler. Temiz ve okunabilir kod.</p>
+            <div class="tags">
+              <span class="tag">Automation</span><span class="tag">Bots</span><span class="tag">Scripts</span>
+            </div>
+          </article>
+
+          <article class="bento__cell bento__cell--offclock glass spotlight reveal">
+            <div class="bento__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m12 6.8 3.4 2.4-1.3 3.9H9.9L8.6 9.2 12 6.8Z"/></svg>
+            </div>
+            <h3>Tersine Mühendislik</h3>
+            <p>Olmuş bitmiş programları söküp nasıl çalıştığını anlamak. Disassembler ve debugger'larla vakit geçirmek.</p>
+            <div class="tags">
+              <span class="tag">IDA</span><span class="tag">x64dbg</span><span class="tag">Assembly</span>
+            </div>
+          </article>
+
+          <article class="bento__cell bento__cell--stats glass reveal">
+            <div class="stat"><strong>C++</strong><span>düşük seviye &amp; performans</span></div>
+            <div class="stat"><strong>Python</strong><span>otomasyon &amp; hızlı çözüm</span></div>
+            <div class="stat"><strong>7/24</strong><span>öğrenme merakı</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 — İLETİŞİM ================= -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-head__eyebrow">02 — İletişim</p>
+            <h2 class="section-head__title" id="contact-title">Bir selam <span class="text-gradient">uzağındayım.</span></h2>
+          </div>
+          <p class="section-head__desc">
+            En hızlı yol Discord. Kullanıcı adını kopyala, oradan yaz. Instagram da açık.
+          </p>
+        </div>
+
+        <div class="social-grid">
+          <article class="social-card social-card--discord glass spotlight reveal">
+            <div class="social-card__top">
+              <span class="social-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9a.1.1 0 0 0-.1 0c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.5 0c-.2-.4-.4-.9-.6-1.3a.1.1 0 0 0-.1 0 19.7 19.7 0 0 0-4.9 1.5.1.1 0 0 0 0 0C.5 9 -.3 13.6.1 18a.1.1 0 0 0 0 .1 19.9 19.9 0 0 0 6 3 .1.1 0 0 0 .1 0c.5-.6.9-1.3 1.2-2a.1.1 0 0 0 0-.1 13 13 0 0 1-1.9-.9.1.1 0 0 1 0-.1l.4-.3a.1.1 0 0 1 .1 0 14.2 14.2 0 0 0 12 0 .1.1 0 0 1 .1 0l.4.3a.1.1 0 0 1 0 .1c-.6.3-1.2.6-1.9.9a.1.1 0 0 0 0 .1c.4.7.7 1.4 1.2 2a.1.1 0 0 0 .1 0 19.8 19.8 0 0 0 6-3 .1.1 0 0 0 .1-.1c.4-5.2-.9-9.7-3.7-13.6a.1.1 0 0 0 0 0ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.7 10.5 8 10.5c1.3 0 2.2 1.1 2.2 2.4S9.2 15.3 8 15.3Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4c1.3 0 2.2 1.1 2.2 2.4s-1 2.4-2.2 2.4Z"/></svg>
+              </span>
+              <span class="social-card__label">Discord</span>
+              <span class="social-card__tag">en hızlı yol</span>
+            </div>
+            <div class="discord-row">
+              <div>
+                <p class="social-card__handle">p86w</p>
+                <p class="social-card__hint">Kullanıcı adını kopyala, DM at.</p>
+              </div>
+              <button class="copy-btn" id="copy-discord" type="button" data-username="p86w" aria-label="Discord kullanıcı adını kopyala">
+                <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.5"/></svg>
+                <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+                <span class="copy-btn__text">Kopyala</span>
+              </button>
+            </div>
+          </article>
+
+          <a class="social-card glass spotlight reveal" href="https://instagram.com/dr4vyn_v1" target="_blank" rel="noopener noreferrer" aria-label="Instagram profilim">
+            <div class="social-card__top">
+              <span class="social-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="social-card__label">Instagram</span>
+              <span class="social-card__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+            <div class="social-card__bottom">
+              <p class="social-card__handle">@dr4vyn_v1</p>
+              <p class="social-card__hint">Projelerden ve günlük hayattan kareler.</p>
+            </div>
+          </a>
+
+          <a class="social-card glass spotlight reveal" href="https://github.com/dr4vyn" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim">
+            <div class="social-card__top">
+              <span class="social-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+              </span>
+              <span class="social-card__label">GitHub</span>
+              <span class="social-card__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+            <div class="social-card__bottom">
+              <p class="social-card__handle">@dr4vyn</p>
+              <p class="social-card__hint">Kodlarımı ve açık kaynak işlerimi incele.</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="contact-cta glass spotlight reveal">
+          <div>
+            <p class="contact-cta__eyebrow">// bir fikrin mi var?</p>
+            <h3>Birlikte güzel bir şey inşa edelim.</h3>
+            <p>Bir proje fikri, iş birliği ya da sadece bir merhaba — her şeye açığım.</p>
+          </div>
+          <a class="btn btn--primary" href="https://discord.com/users/p86w" target="_blank" rel="noopener noreferrer" data-text="Discord'da yaz">
+            Discord'da yaz
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="logo" href="#top" aria-label="dr4vyn, ana sayfa">dr4vyn<span aria-hidden="true">.</span></a>
+        <p class="footer__tagline">C++ ve Python. Kır, anla, yeniden yaz.</p>
+        <a class="footer__top-link" href="#top">
+          Başa dön
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> dr4vyn. Tüm hakları saklıdır.</p>
+        <p>HTML · CSS · Vanilla JS ile inşa edildi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 6.5"/></svg>
+    <span id="toast-message">Kopyalandı</span>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
